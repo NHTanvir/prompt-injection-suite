@@ -1,0 +1,35 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "prompt-injection-suite"
+version = "0.1.0"
+description = "Send harmless prompt injection samples to your own AI agent and see which ones worked"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+authors = [{ name = "NHTanvir" }]
+keywords = ["prompt-injection", "ai-security", "red-teaming", "ai-agents", "llm", "cli"]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.14"]
+
+[project.scripts]
+prompt-injection-suite = "prompt_injection_suite.cli:main"
+
+[project.urls]
+Repository = "https://github.com/NHTanvir/prompt-injection-suite"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 110
+
+[tool.ruff.lint]
+select = ["B", "E", "F", "I", "UP"]
+ignore = ["E501"]
